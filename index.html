@@ -139,6 +139,7 @@ a{color:inherit;text-decoration:none}
 
 /* EVENT CARD & BUTTON STYLES (ADDED & FIXED) */
 .details{background:var(--bg2);padding:60px 24px;border-bottom:1px solid var(--rule)}
+.event-card+.event-card{margin-top:18px}
 .event-card{background:#fff;border:1px solid var(--cardborder);border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.06);padding:24px;max-width:520px;margin:0 auto}
 .event-head{display:flex;align-items:center;gap:12px;padding-bottom:13px;margin-bottom:13px;border-bottom:1px dashed rgba(163,129,47,.25)}
 .event-num{width:30px;height:30px;border-radius:50%;background:var(--green);color:#f7f2e7;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:10px;font-weight:500;flex-shrink:0}
@@ -215,7 +216,7 @@ a{color:inherit;text-decoration:none}
         <div>
           <div class="invite-detail-label">DATE &amp; TIME</div>
           <div class="invite-detail-value">Sunday, 13 Dec 2026</div>
-          <div class="invite-detail-sub">Muhurtham time to be announced</div>
+          <div class="invite-detail-sub">Muhurtham at 11:30 AM</div>
         </div>
       </div>
       <div class="invite-detail">
@@ -320,10 +321,16 @@ a{color:inherit;text-decoration:none}
       <div class="gallery-card">
         <img src="gallery3.jpg" alt="Mahesh and Akhila sitting on autumn leaves" loading="lazy">
       </div>
+      <div class="gallery-card">
+        <img src="gallery4.jpg" alt="Mahesh and Akhila walking on a forest path" loading="lazy" style="object-position:50% 65%">
+      </div>
+      <div class="gallery-card">
+        <img src="gallery5.jpg" alt="Mahesh and Akhila walking hand in hand down a street" loading="lazy" style="object-position:50% 55%">
+      </div>
     </div>
   </section>
 
-  <!-- EVENT 01 — WEDDING -->
+  <!-- EVENTS — HALDI, WEDDING, RECEPTION -->
   <section class="details">
     <div class="section-eyebrow">— THE OCCASION —</div>
     <h2 class="section-title">Join Us</h2>
@@ -331,6 +338,41 @@ a{color:inherit;text-decoration:none}
     <div class="event-card">
       <div class="event-head">
         <div class="event-num">01</div>
+        <div class="event-title">HALDI CEREMONY</div>
+      </div>
+      <div class="event-row">
+        <div class="row-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </div>
+        <div class="row-body">
+          <div class="row-label">DATE &amp; TIME</div>
+          <div class="row-value">Saturday, 12 Dec 2026</div>
+          <div class="row-sub">5:00 PM onwards</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="row-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        </div>
+        <div class="row-body">
+          <div class="row-label">VENUE</div>
+          <div class="row-value">2-5/A, Bank Colony, Theratpally</div>
+          <div class="row-sub">Gattuppal, Nalgonda, Telangana</div>
+        </div>
+      </div>
+      <div class="event-actions">
+        <a class="btn btn-primary" href="https://maps.app.goo.gl/brpBFCKrgQdN1XnV9" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>DIRECTIONS
+        </a>
+        <button class="btn btn-ghost" type="button" onclick="addToCal('Haldi Ceremony — Mahesh &amp; Akhila','20261212T170000','20261212T200000','2-5/A, Bank Colony, Theratpally, Gattuppal, Nalgonda, Telangana')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>CALENDAR
+        </button>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-head">
+        <div class="event-num">02</div>
         <div class="event-title">WEDDING</div>
       </div>
       <div class="event-row">
@@ -340,7 +382,7 @@ a{color:inherit;text-decoration:none}
         <div class="row-body">
           <div class="row-label">DATE &amp; TIME</div>
           <div class="row-value">Sunday, 13 Dec 2026</div>
-          <div class="row-sub">Muhurtham time to be announced</div>
+          <div class="row-sub">Muhurtham at 11:30 AM</div>
         </div>
       </div>
       <div class="event-row">
@@ -354,7 +396,45 @@ a{color:inherit;text-decoration:none}
         </div>
       </div>
       <div class="event-actions">
-        <button class="btn btn-ghost" type="button" onclick="addToCal('Wedding — Mahesh &amp; Akhila','20261213','20261214','Vijaya Theater Road, Beside Vijaya Talkies, Kakaji Nagar Colony, Hanamkonda, Telangana 506011')">
+        <a class="btn btn-primary" href="https://maps.app.goo.gl/aUNobLwEZriKdm2eA" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>DIRECTIONS
+        </a>
+        <button class="btn btn-ghost" type="button" onclick="addToCal('Wedding — Mahesh &amp; Akhila','20261213T113000','20261213T143000','Vijaya Theater Road, Beside Vijaya Talkies, Kakaji Nagar Colony, Hanamkonda, Telangana 506011')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>CALENDAR
+        </button>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-head">
+        <div class="event-num">03</div>
+        <div class="event-title">RECEPTION</div>
+      </div>
+      <div class="event-row">
+        <div class="row-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </div>
+        <div class="row-body">
+          <div class="row-label">DATE &amp; TIME</div>
+          <div class="row-value">Monday, 14 Dec 2026</div>
+          <div class="row-sub">6:00 PM onwards</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="row-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        </div>
+        <div class="row-body">
+          <div class="row-label">VENUE</div>
+          <div class="row-value">2-5/A, Bank Colony, Theratpally</div>
+          <div class="row-sub">Gattuppal, Nalgonda, Telangana</div>
+        </div>
+      </div>
+      <div class="event-actions">
+        <a class="btn btn-primary" href="https://maps.app.goo.gl/brpBFCKrgQdN1XnV9" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>DIRECTIONS
+        </a>
+        <button class="btn btn-ghost" type="button" onclick="addToCal('Reception — Mahesh &amp; Akhila','20261214T180000','20261214T220000','2-5/A, Bank Colony, Theratpally, Gattuppal, Nalgonda, Telangana')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>CALENDAR
         </button>
       </div>
@@ -415,7 +495,7 @@ function openInvite(){
 }
 
 // 2. COUNTDOWN TIMER LOGIC
-var targetDate = new Date("2026-12-13T00:00:00+05:30").getTime();
+var targetDate = new Date("2026-12-13T11:30:00+05:30").getTime();
 
 function updateCountdown() {
   var diff = Math.max(0, targetDate - Date.now());
