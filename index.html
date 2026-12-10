@@ -125,6 +125,12 @@ a{color:inherit;text-decoration:none}
 .form-status.success{color:var(--green)}
 .form-status.error{color:#8f2f2f}
 .approved-title{font-family:'Cinzel',serif;letter-spacing:.24em;font-size:9px;color:var(--gold);text-align:center;margin:0 auto 16px}
+.wa-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.wa-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border:none;border-radius:8px;background:#1f8f4e;color:#fff;cursor:pointer;font-family:'Cinzel',serif;font-size:10px;letter-spacing:.14em;padding:8px 6px;transition:background .2s}
+.wa-btn b{font-family:'Cormorant Garamond',serif;font-size:17px;letter-spacing:0;font-weight:700}
+.wa-btn:hover,.wa-btn:focus-visible{background:#167a40;outline:none}
+.wa-note{text-align:center;font-style:italic;color:var(--muted);font-size:15px;margin-top:12px}
+@media(max-width:380px){.wa-row{grid-template-columns:1fr}}
 .wish-list{max-width:500px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 .wish-card{background:#fff;border:1px solid var(--cardborder);border-radius:8px;padding:16px;box-shadow:0 1px 6px rgba(0,0,0,0.03)}
 .wish-card-name{font-family:'Italiana',serif;font-size:20px;color:var(--gold);margin-bottom:4px}
@@ -327,10 +333,6 @@ a{color:inherit;text-decoration:none}
       <button class="submit-btn" id="wishSubmit" type="submit">SEND WISH ✦</button>
     </form>
     <div id="wishStatus" class="form-status" role="status" aria-live="polite"></div>
-    <div class="approved-title">— WISHES FROM OUR LOVED ONES —</div>
-    <div class="wish-list" id="wishList" aria-live="polite">
-      <div class="empty-wishes">Loading approved wishes…</div>
-    </div>
   </section>
 
   <!-- PHOTO GALLERY SECTION -->
@@ -634,44 +636,31 @@ async function loadApprovedWishes() {
   });
 }
 
+// Wishes are saved privately to the couple's Google Form (responses sheet)
+var WISH_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSePmcCWdZZ1-YER5sAnvMP7BQniinEHdJaFAQYwHJNQSmSXOg/formResponse';
 async function submitWish(event) {
   event.preventDefault();
   var form = event.currentTarget;
   var name = document.getElementById('wisherName').value.trim();
   var message = document.getElementById('wisherMsg').value.trim();
-  var honeypot = document.getElementById('website').value;
   var button = document.getElementById('wishSubmit');
-
   setWishStatus('', '');
-  if (honeypot) {
-    form.reset();
-    setWishStatus('Thank you! Your wish has been received.', 'success');
-    return;
-  }
-  if (!name || !message) {
-    setWishStatus('Please enter your name and a wish.', 'error');
-    return;
-  }
-  if (!wishesDb) {
-    setWishStatus('The wishes wall is not connected yet. Please try again later.', 'error');
-    return;
-  }
-
+  if (document.getElementById('website').value) { form.reset(); setWishStatus('Thank you! Your wish has been received 💛', 'success'); return; }
+  if (!name || !message) { setWishStatus('Please enter your name and a wish.', 'error'); return; }
   button.disabled = true;
   button.textContent = 'SENDING…';
-  var result = await wishesDb.from('wishes').insert({name:name, message:message});
+  var data = new URLSearchParams();
+  data.append('entry.1241282571', name);
+  data.append('entry.1417799262', message);
+  try {
+    await fetch(WISH_FORM, {method:'POST', mode:'no-cors', body:data});
+    form.reset();
+    setWishStatus('Thank you! Your wish has been received 💛', 'success');
+  } catch (e) {
+    setWishStatus('Could not send right now. Please check your internet and try again.', 'error');
+  }
   button.disabled = false;
   button.textContent = 'SEND WISH ✦';
-
-  if (result.error) {
-    console.error('Unable to submit wish:', result.error.message);
-    setWishStatus('Sorry, your wish could not be sent. Please try again.', 'error');
-    return;
-  }
-
-  form.reset();
-  setWishStatus('Thank you! Your wish has been received.', 'success');
-  await loadApprovedWishes();
 }
 
 // 4. GOOGLE CALENDAR FUNCTION
@@ -701,7 +690,6 @@ function toggleAudio() {
 }
 
 document.getElementById('wishForm').addEventListener('submit', submitWish);
-loadApprovedWishes();
 </script>
 <script>
 // Highlight the next upcoming event automatically (India time)
